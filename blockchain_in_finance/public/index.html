@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blockchain in Finance</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">₿</div><div><h1>Blockchain Finance</h1><p>TRANSACTION NETWORK · EDUCATIONAL DEMONSTRATION</p></div></div>
+    <div id="networkStatus" class="status">● NETWORK ACTIVE</div>
+  </header>
+
+  <main class="container">
+    <section id="chainBanner" class="banner"><strong>✓ LEDGER STATUS: VALID</strong><span>Blocks are linked and transaction records pass the demo integrity check.</span></section>
+
+    <section class="stats-grid">
+      <article class="panel wallet-panel">
+        <h2>▣ Wallet overview</h2><p class="muted">DEMO ACCOUNT</p>
+        <div class="balance" id="balance">₹ 0.00</div>
+        <p class="muted">Illustrative demo balance</p>
+        <button id="newWalletBtn">+ Generate wallet</button>
+        <select id="walletSelect" aria-label="Select wallet"><option value="">Select a wallet</option></select>
+        <p class="small" id="walletAddress">Generate a wallet to begin.</p>
+      </article>
+      <article class="panel">
+        <h2>↗ Transaction activity</h2><p class="muted">RECENT ACTIVITY</p>
+        <div id="recentActivity" class="activity empty">No transactions yet.</div>
+      </article>
+      <article class="panel">
+        <h2>✥ Network metrics</h2><p class="muted">LEDGER OVERVIEW</p>
+        <div class="metric-row"><span>Confirmed transactions</span><b id="txCount">0</b></div>
+        <div class="metric-row"><span>Latest block</span><b id="blockCount">#0</b></div>
+        <div class="metric-row"><span>Pending transactions</span><b id="pendingCount">0</b></div>
+        <div class="metric-row"><span>Integrity</span><b id="integrity">Valid</b></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <h2>＋ Create a transfer</h2>
+        <form id="transactionForm">
+          <label>Sender wallet<select id="sender" required><option value="">Select sender</option></select></label>
+          <label>Receiver wallet<select id="receiver" required><option value="">Select receiver</option></select></label>
+          <label>Amount (INR)<input id="amount" type="number" min="0.01" step="0.01" placeholder="2500.00" required></label>
+          <button type="submit">Sign transaction</button>
+        </form>
+        <p class="hint">Transactions are signed with the sender's demo ECDSA key and placed in the pending queue.</p>
+      </article>
+      <article class="panel">
+        <h2>⛏ Block processing</h2>
+        <p class="muted">PENDING TRANSACTIONS</p>
+        <div id="pendingList" class="pending-list">No pending transactions.</div>
+        <button id="mineBtn">Mine pending block</button>
+        <button id="validateBtn" class="secondary">Verify blockchain</button>
+        <button id="tamperBtn" class="danger">Simulate tampering</button>
+        <p class="hint">Mining uses a small proof-of-work difficulty for demonstration.</p>
+      </article>
+    </section>
+
+    <section class="panel explorer">
+      <div class="section-heading"><div><h2>▤ Ledger explorer</h2><p class="muted">BLOCKS AND VERIFIED TRANSACTION RECORDS</p></div><span id="blockBadge" class="badge">0 BLOCKS</span></div>
+      <div id="blocks" class="blocks"><p class="empty">The blockchain is waiting for its first transaction.</p></div>
+    </section>
+    <footer>BLOCKCHAIN IN FINANCE · LOCAL EDUCATIONAL DEMO · NO REAL MONEY IS TRANSFERRED</footer>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
